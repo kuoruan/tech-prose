@@ -65,13 +65,13 @@ This pair was written by hand, not produced by a model run. The defects sit in t
 
 Before:
 
-> As the business has grown, the cache layer has become a critical pillar that simply cannot be ignored. It isn't just a cache — it's the foundation of stability. To improve reliability, we recommend optimizing the existing invalidation strategy: when no fallback is configured, a cache miss causes the request to fail; only when a fallback is configured does the service degrade. Retries must not exceed 3.
+> Next, let's look at the cache invalidation strategy. The following describes the relevant configuration. To improve reliability, we recommend optimizing the existing invalidation strategy: when no fallback is configured, a cache miss causes the request to fail; only when a fallback is configured does the service degrade. Retries must not exceed 3.
 
 After:
 
 > To improve reliability, we recommend optimizing the existing invalidation strategy: when no fallback is configured, a cache miss causes the request to fail; only when a fallback is configured does the service degrade. Retries must not exceed 3.
 
-Removed: two framing sentences — a staged opener carrying `cannot be ignored`, and the “It isn't just a cache — it's the foundation of stability” foil.
+Removed: two framing sentences that only describe the flow of the text.
 
 Everything else is unchanged: the purpose, both conditions, the “only when” link between them, and the limit of 3.
 
@@ -81,7 +81,7 @@ Everything else is unchanged: the purpose, both conditions, the “only when” 
 
 - Refactor code or change a public API contract; trimming a comment is not a refactor.
 - Switch languages on its own. Optimising the English half of a mixed document does not translate it into Chinese.
-- Invent missing details: if the exception type, concurrency guarantee or boundary behaviour is not in the source material, the detail becomes a listed gap.
+- Invent missing details: exception types, concurrency guarantees and boundary behaviour must be supported by user-provided material or verified source code or documentation; otherwise, they are listed as gaps.
 - Drop limitations, prerequisites, exceptions or rollback steps.
 - Reorder sections or split a document unless you ask for it.
 

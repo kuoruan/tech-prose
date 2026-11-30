@@ -4,13 +4,13 @@
     "name": "Xingwang Liao"
   },
   "metadata": {
-    "description": "Technical prose: documentation, code comments, UI and CLI copy, commit messages, AI instructions; review, revise and draft",
+    "description": "Technical prose: documentation, change fragments, changelogs and release notes, code comments, UI and CLI copy, commit messages, PR descriptions and AI instructions; review, revise and draft",
     "version": "0.1.0"
   },
   "plugins": [
     {
       "name": "tech-prose",
-      "description": "Technical prose skill: review, revise and draft documentation, comments, UI and CLI copy",
+      "description": "Technical prose skill: review, revise and draft documentation, change fragments, changelogs and release notes, comments, UI and CLI copy, commit messages, PR descriptions and AI instructions",
       "source": "./",
       "strict": false,
       "skills": [

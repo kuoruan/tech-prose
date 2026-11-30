@@ -2,27 +2,28 @@
 
 Companion to SKILL.md. The cross-language patterns live there; this file covers phrasing.
 
-A single tell proves nothing: careful writers make these choices on purpose. Act only when several appear in the same passage, or when one clearly damages accuracy or clarity. Never rewrite a quotation, a title, a proper name, or a passage that discusses the phrase rather than uses it.
+A single tell proves nothing: careful writers make these choices on purpose. Act only when several appear in the same passage, or when one clearly damages accuracy or clarity. Never rewrite a quotation, a title the user or project requires verbatim, a proper name, or a passage that discusses the phrase rather than uses it.
 
 ## Staging instead of stating
 
-- **Not X, but Y.** English shape: `This isn't just a cache — it's a contract.` State the thing once.
 - **Arguing with no one.** `While some might argue, the reality is...` Nobody argued. Drop the foil.
 
 ## Rhythm by rule
 
 - **Dashes as default connector.** A dash standing in for a period or comma, or letting one sentence run long without a break. Use the period.
-- **Repeated sentence openings.** Every item starting with `You can` or `This allows you to`. Vary by rewriting the verb, not by swapping synonyms.
+- **Repeated sentence openings.** Rewrite when repetition makes the text wordy or hard to read; keep parallel phrasing that helps scanning.
 
 ## Inflation
 
-- **Stock words.** `delve`, `seamless`, `robust`, `leverage`, `comprehensive`, `powerful`, `effortless`, `cutting-edge`. Replace with the fact the word was standing in for, or delete.
-- **Sales language.** `blazingly fast`, `battle-tested`, `enterprise-grade`. Give the number or drop the adjective.
-- **Borrowed authority.** `It's widely recognized that`, `experts agree`. Either cite it or say it directly.
+Remove purely decorative wording; when an existing substantive claim lacks evidence, retain it and flag it for verification. Replace claims with facts only when supported.
+
+- **Stock words.** `delve`, `seamless`, `robust`, `leverage`, `comprehensive`, `powerful`, `effortless`, `cutting-edge`.
+- **Sales language.** `blazingly fast`, `battle-tested`, `enterprise-grade`. Use a supported number where available.
+- **Borrowed authority.** `It's widely recognized that`, `experts agree`. Verify the attribution; if it cannot be verified, retain it and flag it rather than presenting the opinion as fact.
 - **Shallow -ing rider.** `..., thereby ensuring reliability.` The clause claims a guarantee the sentence did not establish.
 - **Copula avoidance.** `serves as`, `acts as`, `functions as` where `is` would do.
 - **Stacked qualifiers.** `a highly scalable, low-latency, fault-tolerant system`. Say which one matters and how you know.
-- **Hyphenated pairs everywhere.** `enterprise-grade, mission-critical, next-generation`. Keep only the ones with a fixed technical meaning.
+- **Hyphenated pairs everywhere.** `enterprise-grade, mission-critical, next-generation`.
 
 ## Formatting by rule
 
@@ -42,7 +43,7 @@ Explanations live in SKILL.md; these are the English shapes.
 - Staged run-up: `Before we get to the schema, it helps to understand...` — start with the schema.
 - One-line closer: a short paragraph after each section restating it — delete it.
 - Forced triads: collapse to the one that carries information; keep all three when each carries different information.
-- Decorative bold: whole sentences, or bold standing in for a heading or for emphasis. Bold labels in definition lists, parameter lists and term-first lists are structure, because each one is a lookup key rather than an emphasis substitute.
+- Decorative bold: follow the distinction between emphasis and structural labels in SKILL.md.
 - Inflated significance: `plays a crucial role in`, `is a testament to`, `marks a significant shift` — usually one ordinary thing.
 
 ## Spoken register
