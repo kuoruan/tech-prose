@@ -1,14 +1,14 @@
-# English technical prose: what reads as machine-written
+# Machine-written patterns in English technical prose
 
 Companion to SKILL.md. The cross-language patterns live there; this file covers phrasing.
 
-A single tell proves nothing: careful writers make these choices on purpose. Act only when several appear in the same passage, or when one clearly damages accuracy or clarity. Never rewrite a quotation, a title the user or project requires verbatim, a proper name, or a passage that discusses the phrase rather than uses it.
+A single tell proves nothing: careful writers make these choices on purpose. Act only when several appear in the same passage, or when one clearly damages accuracy or clarity. Preserve quotations, proper names, titles the user or project requires verbatim, and the exact words being discussed rather than used; edit the surrounding passage as usual. When the user explicitly asks to edit an example, edit its text within that authorization while preserving facts, code, and contracts.
 
 ## Staging instead of stating
 
 - **Arguing with no one.** `While some might argue, the reality is...` Nobody argued. Drop the foil.
 
-## Rhythm by rule
+## Mechanical rhythm
 
 - **Dashes as default connector.** A dash standing in for a period or comma, or letting one sentence run long without a break. Use the period.
 - **Repeated sentence openings.** Rewrite when repetition makes the text wordy or hard to read; keep parallel phrasing that helps scanning.
@@ -25,7 +25,7 @@ Remove purely decorative wording; when an existing substantive claim lacks evide
 - **Stacked qualifiers.** `a highly scalable, low-latency, fault-tolerant system`. Say which one matters and how you know.
 - **Hyphenated pairs everywhere.** `enterprise-grade, mission-critical, next-generation`.
 
-## Formatting by rule
+## Mechanical formatting
 
 - **Decorative headings.** Headings that announce a topic instead of telling the reader what the section does or concludes. `Overview` is weaker than `How retries behave under load`.
 - **Chatbot residue.** `Great question!`, `Let me know if you'd like me to expand this`, `In this article, we will explore`. Delete.

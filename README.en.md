@@ -93,7 +93,7 @@ skills/tech-prose/
 ├── references/
 │   ├── carriers/               Carrier rules: documentation / comments / UI copy / CLI output / AI instructions / commit messages / changelogs and release notes
 │   ├── languages/              Language rules: Chinese / English
-│   └── tasks/structure.md      Structural changes (on explicit request only)
+│   └── tasks/structure.md      Structure review, drafting, and authorized changes
 └── scripts/check_rewrite.py    Flags 7 categories for review: facts, normative strength, hedging, code consistency and more
 ```
 
@@ -120,7 +120,7 @@ For manual behavior and trigger evaluations, see [evals/README.md](evals/README.
 
 When bumping the version, change `metadata.version` in `SKILL.md` and `.claude-plugin/marketplace.json` together.
 
-Before changing a rule, read the “three checks before editing” section in `skills/tech-prose/SKILL.md`, and keep paths inside `references/` relative to `SKILL.md`. CI runs the same validation on every push and pull request.
+Before changing a rule, read the “Authorization and fidelity boundaries” and “Priority and protection boundaries” sections in `skills/tech-prose/SKILL.md`, and keep paths inside `references/` relative to `SKILL.md`. CI runs the same validation on every push and pull request.
 
 ## License
 

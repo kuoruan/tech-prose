@@ -54,7 +54,7 @@ npx skills use kuoruan/tech-prose@tech-prose
 
 | 问题 | 这个技能的做法 |
 | --- | --- |
-| AI 腔：铺垫开场、“不是 X 而是 Y”、排比三连、空泛评价、伪造重要性 | 删掉不含信息的部分，或换成具体的事实与条件 |
+| AI 腔：铺垫开场、“不是 X 而是 Y”、机械三项排比、空泛评价、伪造重要性 | 删掉不含信息的部分，或换成具体的事实与条件 |
 | 改措辞时把语义关系改坏：条件范围、否定范围、因果、指代 | 改写前先确认这几项还在原处 |
 | 事实漂移：数字、版本、`MUST`/`SHOULD` 强度、不确定性被悄悄改成确定 | 逐字保留；可选脚本标出需要人工复核的项 |
 | 越界：把“太长”“精简”“易读”当成搬动章节的授权 | 只改措辞，结构问题列成建议 |
@@ -93,7 +93,7 @@ skills/tech-prose/
 ├── references/
 │   ├── carriers/               载体规则：文档 / 注释 / 界面文案 / CLI 输出 / AI 指令 / 提交信息 / 变更与发布说明
 │   ├── languages/              语言规则：中文 / 英文
-│   └── tasks/structure.md      结构调整（需明确要求）
+│   └── tasks/structure.md      结构审查、起草与获准调整
 └── scripts/check_rewrite.py    事实、规范强度、不确定性等 7 类需复核项的检查脚本
 ```
 
@@ -120,7 +120,7 @@ python3 -m unittest discover -s tests -v          # 两个检查脚本的回归�
 
 改版本号时，`SKILL.md` 的 `metadata.version` 与 `.claude-plugin/marketplace.json` 要一起改。
 
-改动规则前先读 `skills/tech-prose/SKILL.md` 的“改动前的三个判断”，并保持 `references/` 内的路径相对 `SKILL.md`。CI 在每次 push 和 PR 上跑同一份校验。
+改动规则前先读 `skills/tech-prose/SKILL.md` 的“授权与保真边界”和“优先级与保护边界”，并保持 `references/` 内的路径相对 `SKILL.md`。CI 在每次 push 和 PR 上跑同一份校验。
 
 ## License
 

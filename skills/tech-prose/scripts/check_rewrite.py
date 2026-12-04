@@ -2,9 +2,9 @@
 """Compare an original text/code sample against a rewritten version.
 
 Flags potential rewrite regressions for human review:
-  1. concrete facts   - digits, Chinese numerals with a counter, identifiers
+  1. concrete facts   - digits, Chinese numerals with a counter, backtick-enclosed text
   2. normativity      - MUST/SHOULD/MAY, must/should/may, 必须/建议/允许/可以/不得/禁止
-  3. uncertainty      - hedges, unverified markers, ranges
+  3. uncertainty      - recognised hedges and unverified markers
   4. code identity    - for .py, AST unchanged after dropping docstrings (comments ignored)
   5. similarity       - descriptive only, never affects the exit code
   6. fabricated names - exception types and API names absent from the original
@@ -36,7 +36,7 @@ KNOWN LIMITS - this is a filter for human review, not a verdict:
     swapping 500 between two sentences, or dropping a duplicate 3, passes.
     Backtick matching can span lines and fence delimiters, treating prose as
     an identifier. Review those matches manually.
-  - Fabricated names flags recognised name patterns found only in the rewrite.
+  - The fabricated-names check flags recognised name patterns found only in the rewrite.
     A legitimate name may be flagged if its original mention did not match
     those patterns. A hit means "check whether this was invented", not
     "this is a lie".
