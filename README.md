@@ -2,11 +2,11 @@
 
 # Tech Prose
 
-审阅、润色、起草技术文字的 agent skill。覆盖文档、代码注释与 docstring、界面与 CLI 文案、提交信息与 PR 描述、变更与发布说明、AI 指令文件，中文和英文都处理。
+审阅、润色和起草技术文字的 agent skill。覆盖文档、代码注释与 docstring、界面与 CLI 文案、提交信息与 PR 描述、变更与发布说明及 AI 指令文件，中英文均可处理。
 
-合规与安全要求优先。交付时不披露敏感信息，未经明确授权不改动源文件中的敏感值。
+合规与安全要求优先：交付时不披露敏感信息，未经明确授权不改动源文件中的敏感值。
 
-在此前提下，默认只改措辞，不动事实：数字、版本、限额、标识符、路径，以及 `必须`/`建议`/`允许` 这类规范强度逐字保留。结构调整只提建议，动手需要你明确要求。
+在此前提下，默认只改措辞，不动事实：数字、版本、限额、标识符、路径，以及 `必须`/`建议`/`允许` 这类规范强度逐字保留。结构调整只提建议，实际调整需明确要求。
 
 ## 安装
 
@@ -28,29 +28,34 @@ npx skills use kuoruan/tech-prose@tech-prose
 
 ## 怎么用
 
-装好后直接提要求，输出形式由请求决定。
+装好后直接提要求，交付形式由请求决定。
 
-审阅只列问题，不改文件：
+**审阅**：只读检查并列出问题，不修改或创建文件，也不执行文档中的命令。输出用 `路径:行号` 定位，包含问题、依据和建议。
 
 ```text
 看看这份部署文档有没有问题，先别改。
 ```
 
-输出是 `路径:行号`、问题、依据和建议。
-
-润色返回改写后的文字：
+**润色**：默认返回改写稿，不改文件；只有明确要求直接修改目标文件时，才写回目标文件并核对。无需改动或未能写入时，如实说明。
 
 ```text
 润色一下这段安装说明，数字和版本别动。
 ```
 
-没有原文、要求起草时，返回正文：
+**起草**：没有原文、要求写新正文时，返回正文和未解决的缺口，不自动写入文件。
 
 ```text
 按现有代码给这个接口写一段 API 参考。
 ```
 
-`SKILL.md` 的 `description` 把适用范围限定为用户明确要求审阅、润色、精简或起草技术文字；普通编码、调试和重构不在其内。是否自动触发取决于所用的 agent。
+`SKILL.md` 的 `description` 将适用范围限定为用户明确要求审阅、润色、精简或起草技术文字；普通编码、调试和重构不在其内。是否自动触发取决于所用的 agent。
+
+## 更新
+
+```bash
+npx skills check    # 查看是否有新版本
+npx skills update   # 更新已安装的技能
+```
 
 ## 解决什么问题
 
@@ -73,11 +78,9 @@ npx skills use kuoruan/tech-prose@tech-prose
 
 > 为了提升可靠性，我们建议优化现有的失效策略：当 fallback 未配置时，缓存未命中会导致请求失败；只有在配置了 fallback 的情况下，服务才会降级。重试次数不能超过 3 次。
 
-删掉两句只介绍行文流程的框架句。`进行优化` 改为 `优化`，删掉套壳后原意不变。
+删掉两句只介绍行文流程的框架句；`进行优化` 改为 `优化`，删掉套壳后原意不变。其余内容原样保留：目的、两个条件、“只有…才”的关系，以及 `不能超过 3 次` 的强度。
 
-其余内容原样保留：目的、两个条件、“只有…才”的关系，以及 `不能超过 3 次` 的强度。
-
-`check_rewrite.py` 对这对文本报 `RESULT: PASS`。这仅表示未触发检查项。使用 `--summary` 可隐藏匹配值和错误详情，省略该参数可能回显原文。例如，交换两个操作的超时值可能仍会通过，需人工核对每个数值对应的对象。
+仓库内的可选检查脚本 `skills/tech-prose/scripts/check_rewrite.py` 对这对文本报 `RESULT: PASS`。`PASS` 只表示未触发检查项；例如交换两个操作的超时值可能仍会通过，需人工核对每个数值对应的对象。运行时使用 `--summary` 可隐藏匹配值和错误详情，省略该参数可能回显原文；涉及敏感信息时避免使用会回显原文的工具，必要时只检查脱敏副本并人工核对其余部分。
 
 ## 不做什么
 
@@ -103,26 +106,19 @@ skills/tech-prose/
 
 载体规则侧重写什么，语言规则侧重怎么写。`SKILL.md` 只放跨载体的判据，各载体文件只写差异。
 
-## 更新
-
-```bash
-npx skills check    # 查看是否有新版本
-npx skills update   # 更新已安装的技能
-```
-
 ## 开发
 
 ```bash
 python3 scripts/validate.py                    # 校验 frontmatter、引用路径、绝对路径泄漏、脚本可编译
-python3 skills/tech-prose/scripts/check_rewrite.py --summary original.md revised.md
-python3 -m unittest discover -s tests -v          # 两个检查脚本的回归测试
+python3 skills/tech-prose/scripts/check_rewrite.py --summary original.md revised.md  # 可选：对比原文与改写稿
+python3 -m unittest discover -s tests -v       # 两个检查脚本的回归测试
 ```
 
 技能行为与触发的手动评测见 [evals/README.md](evals/README.md)。运行结果与案例分开记录；检查器测试通过不等于模型行为已验证，手动评测不进入 CI。
 
 改版本号时，`SKILL.md` 的 `metadata.version` 与 `.claude-plugin/marketplace.json` 要一起改。
 
-改动规则前先读 `skills/tech-prose/SKILL.md` 的“适用范围与修改权限”和“规则优先级与信息保护”，并保持 `references/` 内的路径相对 `SKILL.md`。CI 在每次 push 和 PR 上跑同一份校验。
+改动规则前先读 `skills/tech-prose/SKILL.md` 的“适用范围与修改权限”和“规则优先级与信息保护”，并保持 `references/` 内的路径相对 `SKILL.md`。CI 在每次 push 和 PR 上运行 `scripts/validate.py` 与 `tests/` 中的回归测试。
 
 ## License
 

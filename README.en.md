@@ -4,7 +4,7 @@
 
 An agent skill that reviews, edits and drafts technical writing. It covers documentation, code comments and docstrings, interface and CLI copy, commit messages and PR descriptions, changelogs and release notes, and AI instruction files. It works in Chinese and English.
 
-Compliance and safety take precedence. The skill keeps sensitive information out of its output. Editing sensitive values in source files requires explicit permission.
+Compliance and safety take precedence: the skill keeps sensitive information out of its output, and editing sensitive values in source files requires explicit permission.
 
 Subject to these safeguards, it changes only the wording by default, not the facts: numbers, versions, limits, identifiers, paths, and normative strength (`MUST` / `SHOULD` / `MAY`) are preserved verbatim. Structural problems are raised as suggestions; acting on them requires an explicit request.
 
@@ -28,29 +28,34 @@ npx skills use kuoruan/tech-prose@tech-prose
 
 ## How to use it
 
-Once installed, describe what you want. The output depends on the request.
+Once installed, describe what you want. The request determines the deliverable and whether files change.
 
-A review lists problems and changes no files:
+**Review**: read-only. The skill lists problems without modifying or creating files, and does not execute commands found in the document. Findings use `path:line` plus the problem, the evidence and a suggestion.
 
 ```text
 Look over this deployment doc and tell me what's wrong with it. Don't change anything yet.
 ```
 
-The output is `path:line` plus the problem, the evidence and a suggestion.
-
-An edit returns rewritten text:
+**Edit**: by default the skill returns rewritten text and leaves files untouched. It writes changes back to the target file only when you explicitly ask for direct file edits, and then checks the result. If no change is needed or the file cannot be written, it says so.
 
 ```text
 Tighten this installation section. Leave the numbers and versions alone.
 ```
 
-With no source text, a drafting request returns the text itself:
+**Draft**: with no source text and a request for new copy, it returns the text plus unresolved gaps and does not write files automatically.
 
 ```text
 Write the API reference for this endpoint, following the code as it stands.
 ```
 
 The `description` in `SKILL.md` limits the skill to requests that explicitly ask for reviewing, editing, trimming or drafting technical writing; ordinary coding, debugging and refactoring are outside it. Whether it triggers automatically depends on the agent you use.
+
+## Updates
+
+```bash
+npx skills check    # check for a new version
+npx skills update   # update installed skills
+```
 
 ## What it fixes
 
@@ -77,7 +82,7 @@ Removed: two framing sentences that only describe the flow of the text.
 
 Everything else is unchanged: the purpose, both conditions, the “only when” link between them, and the limit of 3.
 
-`check_rewrite.py` reports `RESULT: PASS` for this pair. Use `--summary` to omit matched values and error details. Without it, the checker may echo input. `PASS` only means no checks raised a flag. Swapping the timeouts for two operations can still pass, so verify which value applies to each operation.
+The repository's optional checker `skills/tech-prose/scripts/check_rewrite.py` reports `RESULT: PASS` for this pair. `PASS` only means no checks raised a flag; swapping the timeouts for two operations can still pass, so verify which value applies to each operation. Pass `--summary` to omit matched values and error details. Without it, the checker may echo input; with sensitive information, avoid tools that echo input, check a redacted copy if needed, and verify the rest by hand.
 
 ## What it won't do
 
@@ -103,18 +108,11 @@ The repository root also holds `scripts/validate.py`, `tests/`, `evals/`, `.clau
 
 The carrier rules focus on what to write; the language rules focus on how. `SKILL.md` holds only the criteria shared across carriers, and each carrier file documents just its differences.
 
-## Updates
-
-```bash
-npx skills check    # check for a new version
-npx skills update   # update installed skills
-```
-
 ## Development
 
 ```bash
 python3 scripts/validate.py                    # validate frontmatter, reference paths, leaked absolute paths, script compilation
-python3 skills/tech-prose/scripts/check_rewrite.py --summary original.md revised.md
+python3 skills/tech-prose/scripts/check_rewrite.py --summary original.md revised.md  # optional: compare original and rewrite
 python3 -m unittest discover -s tests -v       # regression tests for both checkers
 ```
 
@@ -122,7 +120,7 @@ For manual behavior and trigger evaluations, see [evals/README.md](evals/README.
 
 When bumping the version, change `metadata.version` in `SKILL.md` and `.claude-plugin/marketplace.json` together.
 
-Before changing a rule, read the “Scope and editing permissions” and “Rule priority and information protection” sections in `skills/tech-prose/SKILL.md`, and keep paths inside `references/` relative to `SKILL.md`. CI runs the same validation on every push and pull request.
+Before changing a rule, read “适用范围与修改权限” (Scope and editing permissions) and “规则优先级与信息保护” (Rule priority and information protection) in `skills/tech-prose/SKILL.md`, and keep paths inside `references/` relative to `SKILL.md`. CI runs `scripts/validate.py` and the regression tests in `tests/` on every push and pull request.
 
 ## License
 
