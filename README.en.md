@@ -4,7 +4,9 @@
 
 An agent skill that reviews, edits and drafts technical writing. It covers documentation, code comments and docstrings, interface and CLI copy, commit messages and PR descriptions, changelogs and release notes, and AI instruction files. It works in Chinese and English.
 
-By default it changes only the wording, never the facts: numbers, versions, limits, identifiers, paths, and normative strength (`MUST` / `SHOULD` / `MAY`) are preserved verbatim. Structural problems are raised as suggestions; acting on them requires an explicit request.
+Compliance and safety take precedence. The skill keeps sensitive information out of its output. Editing sensitive values in source files requires explicit permission.
+
+Subject to these safeguards, it changes only the wording by default, not the facts: numbers, versions, limits, identifiers, paths, and normative strength (`MUST` / `SHOULD` / `MAY`) are preserved verbatim. Structural problems are raised as suggestions; acting on them requires an explicit request.
 
 ## Installation
 
@@ -75,7 +77,7 @@ Removed: two framing sentences that only describe the flow of the text.
 
 Everything else is unchanged: the purpose, both conditions, the “only when” link between them, and the limit of 3.
 
-`check_rewrite.py` reports `RESULT: PASS` for this pair. It flags items for human review; it does not judge semantic equivalence.
+`check_rewrite.py` reports `RESULT: PASS` for this pair. Use `--summary` to omit matched values and error details. Without it, the checker may echo input. `PASS` only means no checks raised a flag. Swapping the timeouts for two operations can still pass, so verify which value applies to each operation.
 
 ## What it won't do
 
@@ -112,7 +114,7 @@ npx skills update   # update installed skills
 
 ```bash
 python3 scripts/validate.py                    # validate frontmatter, reference paths, leaked absolute paths, script compilation
-python3 skills/tech-prose/scripts/check_rewrite.py <original> <rewritten>
+python3 skills/tech-prose/scripts/check_rewrite.py --summary original.md revised.md
 python3 -m unittest discover -s tests -v       # regression tests for both checkers
 ```
 
@@ -120,7 +122,7 @@ For manual behavior and trigger evaluations, see [evals/README.md](evals/README.
 
 When bumping the version, change `metadata.version` in `SKILL.md` and `.claude-plugin/marketplace.json` together.
 
-Before changing a rule, read the “Authorization and fidelity boundaries” and “Priority and protection boundaries” sections in `skills/tech-prose/SKILL.md`, and keep paths inside `references/` relative to `SKILL.md`. CI runs the same validation on every push and pull request.
+Before changing a rule, read the “Scope and editing permissions” and “Rule priority and information protection” sections in `skills/tech-prose/SKILL.md`, and keep paths inside `references/` relative to `SKILL.md`. CI runs the same validation on every push and pull request.
 
 ## License
 

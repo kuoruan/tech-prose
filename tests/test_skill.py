@@ -41,6 +41,30 @@ def run_check(original: str, rewritten: str, ext: str = ".md") -> tuple[int, str
 
 
 class CheckRewriteTest(unittest.TestCase):
+    def test_summary_omits_input_and_error_details(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            a = Path(tmp, "private-demo.py")
+            b = Path(tmp, "revised.py")
+            cmd = [sys.executable, str(CHECK), "--summary", str(a), str(b)]
+
+            def check(expected):
+                done = subprocess.run(cmd, capture_output=True, text=True)
+                self.assertEqual(done.returncode, expected)
+                for value in ("private-demo", "746", "DemoError"):
+                    self.assertNotIn(value, done.stdout + done.stderr)
+                return done.stdout
+
+            check(2)
+            a.write_text("# `private-demo-746`\npass\n", encoding="utf-8")
+            b.write_text(a.read_text(encoding="utf-8"), encoding="utf-8")
+            self.assertIn("RESULT: PASS", check(0))
+            b.write_text("raise DemoError()\n", encoding="utf-8")
+            out = check(1)
+            self.assertIn("lost=2", out)
+            self.assertIn("fabricated claims: 1", out)
+            b.write_text("def DemoError(private-demo):\n", encoding="utf-8")
+            self.assertIn("DOES NOT PARSE", check(1))
+
     def test_identical_text_passes(self):
         code, out = run_check("上限 500 条。", "上限 500 条。")
         self.assertEqual(code, 0, out)

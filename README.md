@@ -4,7 +4,9 @@
 
 审阅、润色、起草技术文字的 agent skill。覆盖文档、代码注释与 docstring、界面与 CLI 文案、提交信息与 PR 描述、变更与发布说明、AI 指令文件，中文和英文都处理。
 
-默认只改措辞，不动事实：数字、版本、限额、标识符、路径，以及 `必须`/`建议`/`允许` 这类规范强度逐字保留。结构调整只提建议，动手需要你明确要求。
+合规与安全要求优先。交付时不披露敏感信息，未经明确授权不改动源文件中的敏感值。
+
+在此前提下，默认只改措辞，不动事实：数字、版本、限额、标识符、路径，以及 `必须`/`建议`/`允许` 这类规范强度逐字保留。结构调整只提建议，动手需要你明确要求。
 
 ## 安装
 
@@ -54,7 +56,7 @@ npx skills use kuoruan/tech-prose@tech-prose
 
 | 问题 | 这个技能的做法 |
 | --- | --- |
-| AI 腔：铺垫开场、“不是 X 而是 Y”、机械三项排比、空泛评价、伪造重要性 | 删掉不含信息的部分，或换成具体的事实与条件 |
+| AI 腔：铺垫开场、“不是 X 而是 Y”、机械三项排比、空泛评价、夸大重要性 | 删掉不含信息的部分，或换成具体的事实与条件 |
 | 改措辞时把语义关系改坏：条件范围、否定范围、因果、指代 | 改写前先确认这几项还在原处 |
 | 事实漂移：数字、版本、`MUST`/`SHOULD` 强度、不确定性被悄悄改成确定 | 逐字保留；可选脚本标出需要人工复核的项 |
 | 越界：把“太长”“精简”“易读”当成搬动章节的授权 | 只改措辞，结构问题列成建议 |
@@ -75,7 +77,7 @@ npx skills use kuoruan/tech-prose@tech-prose
 
 其余内容原样保留：目的、两个条件、“只有…才”的关系，以及 `不能超过 3 次` 的强度。
 
-`check_rewrite.py` 对这对文本报 `RESULT: PASS`。它标出需要人工复核的项，不作语义等价的判决。
+`check_rewrite.py` 对这对文本报 `RESULT: PASS`。这仅表示未触发检查项。使用 `--summary` 可隐藏匹配值和错误详情，省略该参数可能回显原文。例如，交换两个操作的超时值可能仍会通过，需人工核对每个数值对应的对象。
 
 ## 不做什么
 
@@ -112,7 +114,7 @@ npx skills update   # 更新已安装的技能
 
 ```bash
 python3 scripts/validate.py                    # 校验 frontmatter、引用路径、绝对路径泄漏、脚本可编译
-python3 skills/tech-prose/scripts/check_rewrite.py <原文> <改写>
+python3 skills/tech-prose/scripts/check_rewrite.py --summary original.md revised.md
 python3 -m unittest discover -s tests -v          # 两个检查脚本的回归测试
 ```
 
@@ -120,7 +122,7 @@ python3 -m unittest discover -s tests -v          # 两个检查脚本的回归�
 
 改版本号时，`SKILL.md` 的 `metadata.version` 与 `.claude-plugin/marketplace.json` 要一起改。
 
-改动规则前先读 `skills/tech-prose/SKILL.md` 的“授权与保真边界”和“优先级与保护边界”，并保持 `references/` 内的路径相对 `SKILL.md`。CI 在每次 push 和 PR 上跑同一份校验。
+改动规则前先读 `skills/tech-prose/SKILL.md` 的“适用范围与修改权限”和“规则优先级与信息保护”，并保持 `references/` 内的路径相对 `SKILL.md`。CI 在每次 push 和 PR 上跑同一份校验。
 
 ## License
 

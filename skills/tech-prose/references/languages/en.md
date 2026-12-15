@@ -2,11 +2,11 @@
 
 Companion to SKILL.md. The cross-language patterns live there; this file covers phrasing.
 
-A single tell proves nothing: careful writers make these choices on purpose. Act only when several appear in the same passage, or when one clearly damages accuracy or clarity. Preserve quotations, proper names, titles the user or project requires verbatim, and the exact words being discussed rather than used; edit the surrounding passage as usual. When the user explicitly asks to edit an example, edit its text within that authorization while preserving facts, code, and contracts.
+A single stylistic signal is not enough to establish a problem. Act only when several appear in the same passage, or when one clearly damages accuracy or clarity. Preserve quotations, proper names, titles the user or project requires verbatim, and the exact words being discussed rather than used; edit the surrounding passage as usual. When the user explicitly asks to edit an example, edit its text within that authorization while preserving facts, code, and contracts.
 
 ## Staging instead of stating
 
-- **Arguing with no one.** `While some might argue, the reality is...` Nobody argued. Drop the foil.
+- **Unsupported counterarguments.** In `While some might argue, the reality is...`, remove the framing if it adds no substantive contrast. Keep relevant objections, including explicitly hypothetical ones.
 
 ## Mechanical rhythm
 

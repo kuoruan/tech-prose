@@ -10,7 +10,8 @@ Flags potential rewrite regressions for human review:
   6. fabricated names - exception types and API names absent from the original
   7. language drift   - a substantial change in CJK/Latin mix, not proof of translation
 
-Usage: python3 check_rewrite.py <original> <rewritten>
+Usage: python3 check_rewrite.py [--summary] <original> <rewritten>
+Use --summary to omit matched text and error details. Default output can echo input.
 Exit code 0 = no check flagged anything, 1 = at least one did,
 2 = the script was called with wrong arguments or an unreadable file.
 
@@ -50,6 +51,7 @@ KNOWN LIMITS - this is a filter for human review, not a verdict:
 import ast
 import re
 import sys
+import warnings
 from difflib import SequenceMatcher
 from pathlib import Path
 
@@ -108,8 +110,7 @@ def lang_mix(text):
     return len(CJK.findall(text)) / letters if letters else 0.0
 
 
-def code_shape(path):
-    src = Path(path).read_text(encoding="utf-8")
+def code_shape(src):
     tree = ast.parse(src)
     for node in ast.walk(tree):
         # drop docstrings, keep everything else
@@ -124,40 +125,51 @@ def code_shape(path):
 
 
 def main():
-    if len(sys.argv) != 3:
-        print("Usage: check_rewrite.py <original> <rewritten>", file=sys.stderr)
+    args = sys.argv[1:]
+    summary = args[:1] == ["--summary"]
+    if summary:
+        args = args[1:]
+    if len(args) != 2:
+        print("Usage: check_rewrite.py [--summary] <original> <rewritten>", file=sys.stderr)
         return 2
-    orig_p, out_p = sys.argv[1], sys.argv[2]
+    orig_p, out_p = args
     try:
         orig = Path(orig_p).read_text(encoding="utf-8")
         out = Path(out_p).read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError) as e:
-        print(f"cannot read input: {e}", file=sys.stderr)
+        print("cannot read input" if summary else f"cannot read input: {e}", file=sys.stderr)
         return 2
     ok = True
 
     f_orig, f_out = facts(orig), facts(out)
     lost = sorted(f_orig - f_out)
-    print(f"[1] facts: {len(f_orig)} in original, lost={lost or 'NONE'}")
+    print(f"[1] facts: {len(f_orig)} in original, lost={len(lost) if summary else lost or 'NONE'}")
     if lost:
         ok = False
 
     n_orig, n_out = normativity(orig), normativity(out)
-    print(f"[2] normativity orig={n_orig} out={n_out}")
+    if summary:
+        print(f"[2] normativity changed={n_orig != n_out}")
+    else:
+        print(f"[2] normativity orig={n_orig} out={n_out}")
     if n_orig != n_out:
         ok = False
 
     u_orig, u_out = uncertainty(orig), uncertainty(out)
     lost_u = sorted(w for w, n in u_orig.items() if u_out.get(w, 0) < n)
-    print(f"[3] uncertainty orig={sum(u_orig.values())} out={sum(u_out.values())} lost={lost_u or 'NONE'}")
+    print(f"[3] uncertainty orig={sum(u_orig.values())} out={sum(u_out.values())} lost={len(lost_u) if summary else lost_u or 'NONE'}")
     if lost_u:
         ok = False
 
     if orig_p.endswith(".py"):
         try:
-            same = code_shape(orig_p) == code_shape(out_p)
-        except SyntaxError as e:
-            print(f"[4] code identity: OUTPUT DOES NOT PARSE ({e})")
+            with warnings.catch_warnings():
+                if summary:
+                    # Parser warnings may include a line of source text.
+                    warnings.simplefilter("ignore")
+                same = code_shape(orig) == code_shape(out)
+        except (SyntaxError, ValueError) as e:
+            print("[4] code identity: DOES NOT PARSE" if summary else f"[4] code identity: OUTPUT DOES NOT PARSE ({e})")
             ok = False
         else:
             print(f"[4] code identity (comments ignored): {'UNCHANGED' if same else 'CHANGED'}")
@@ -170,7 +182,7 @@ def main():
     print(f"[5] similarity: {ratio:.2f}  (descriptive only: high = light touch, low = heavy rewrite)")
 
     new_c = sorted(claims(out) - claims(orig))
-    print(f"[6] fabricated claims: {new_c or 'NONE'}")
+    print(f"[6] fabricated claims: {len(new_c) if summary else new_c or 'NONE'}")
     if new_c:
         ok = False
 
